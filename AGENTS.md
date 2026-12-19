@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the TanStack Start file router and React Query; public weather uses Open-Meteo browser requests with coordinate-keyed caching, so no API secret or server proxy is needed.
+- Store visitor preferences in Lovable Cloud with anonymous authenticated sessions and owner-scoped RLS; browser storage is only for the managed session, not app data.
+- Shared weather state and interface live under src/components/weather and API parsing/pure rules in src/lib/weather.ts, keeping route modules small.
