@@ -51,7 +51,7 @@ export function WeatherProvider({ children }: { children: ReactNode }) {
     setPrefs(next);
     const id = userId.current;
     saveQueue.current = saveQueue.current.then(async () => {
-      const { error } = await supabase.from('weather_preferences').upsert({ user_id: id, unit: next.unit, theme: next.theme, favorites: next.favorites as unknown as Json, recent: next.recent as unknown as Json });
+      const { error } = await supabase.from('weather_preferences').upsert({ user_id: id, unit: next.unit, theme: next.theme, favorites: next.favorites as unknown as NonNullable<Json>, recent: next.recent as unknown as NonNullable<Json> });
       setSaveError(error ? 'O‘zgarish saqlanmadi. Qayta urinib ko‘ring.' : '');
     }).catch(() => { setSaveError('O‘zgarish saqlanmadi. Qayta urinib ko‘ring.'); });
   }

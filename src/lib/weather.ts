@@ -22,8 +22,10 @@ export function weatherOptions(city: City) {
     return weatherSchema.parse(await getJson(`https://api.open-meteo.com/v1/forecast?${params}`, signal));
   }, staleTime: WEATHER_CACHE, gcTime: 60 * 60 * 1000, refetchInterval: WEATHER_CACHE, retry: 1 });
 }
+const UZ_ALIASES: Record<string, string> = { toshkent: 'Tashkent', samarqand: 'Samarkand', buxoro: 'Bukhara', xiva: 'Khiva', 'farg‘ona': 'Fergana', "farg'ona": 'Fergana', fargona: 'Fergana', qarshi: 'Karshi', termiz: 'Termez', urganch: 'Urgench', nukus: 'Nukus', navoiy: 'Navoiy', jizzax: 'Jizzakh', guliston: 'Gulistan', namangan: 'Namangan', andijon: 'Andijan', 'qo‘qon': 'Kokand', "qo'qon": 'Kokand', qoqon: 'Kokand', shahrisabz: 'Shahrisabz', 'marg‘ilon': 'Margilan', "marg'ilon": 'Margilan' };
+export function searchTerm(search: string) { const term = search.trim().slice(0, 100); return UZ_ALIASES[term.toLowerCase().replace(/[ʻʼ`’]/g, '‘')] ?? UZ_ALIASES[term.toLowerCase()] ?? term; }
 export function searchOptions(search: string) {
-  const term = search.trim().slice(0, 100);
+  const term = searchTerm(search);
   return queryOptions({ queryKey: ['cities', term.toLowerCase()], queryFn: async ({ signal }) => {
     const params = new URLSearchParams({ name: term, count: '7', language: 'en', format: 'json' });
     const data = z.object({ results: z.array(citySchema).optional() }).parse(await getJson(`https://geocoding-api.open-meteo.com/v1/search?${params}`, signal));
